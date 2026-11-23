@@ -1,0 +1,15 @@
+{
+  "name": "lupango-pl/generator-qr-2d-zrp",
+  "type": "wordpress-plugin",
+  "license": "GPL-3.0-or-later",
+  "require": {
+    "php": ">=8.2",
+    "ext-zlib": "*",
+    "symfony/polyfill-mbstring": "^1.33",
+    "chillerlan/php-qrcode": "^6.0"
+  },
+  "config": {
+    "platform": {"php": "8.2.0"},
+    "sort-packages": true
+  }
+}

@@ -1,0 +1,38 @@
+name: Test wtyczki
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.2', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+      - run: composer install --no-interaction --no-dev --prefer-dist --no-plugins --no-scripts
+      - run: composer audit --locked --no-dev
+      - run: git ls-files -z '*.php' | xargs -0 -n 1 php -l
+      - run: php tests/payment.php
+      - run: node --check assets/payment.js
+      - name: Zbuduj paczkę instalacyjną
+        if: matrix.php == '8.4'
+        run: |
+          stage="$RUNNER_TEMP/generator-qr-2d-zrp"
+          mkdir -p "$stage"
+          cp -R assets includes vendor generator-qr-2d-zrp.php composer.json composer.lock README.md LICENSE.txt "$stage/"
+          cd "$RUNNER_TEMP"
+          zip -qr generator-qr-2d-zrp.zip generator-qr-2d-zrp
+      - uses: actions/upload-artifact@v4
+        if: matrix.php == '8.4'
+        with:
+          name: generator-qr-2d-zrp
+          path: ${{ runner.temp }}/generator-qr-2d-zrp.zip
+          if-no-files-found: error

@@ -1,0 +1,123 @@
+.qr2dzbp {
+    --qr-bg: #f5f7fc;
+    --qr-panel: #fff;
+    --qr-secondary: #f9fafc;
+    --qr-field: #f5f7fc;
+    --qr-code: #e8edf5;
+    --qr-border: #cbd5e3;
+    --qr-text: #152033;
+    --qr-label: #40516a;
+    --qr-muted: #465b76;
+    --qr-accent: #225ab9;
+    --qr-button-text: #fff;
+    --qr-required: #a82432;
+    color-scheme: light;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 883px;
+    margin-inline: auto;
+    padding: 22px 18px 18px;
+    background: var(--qr-bg);
+    color: var(--qr-text);
+    font: 14px/1.4 Arial, sans-serif;
+    text-align: start;
+    container-type: inline-size;
+}
+
+.qr2dzbp-dark {
+    --qr-bg: #050917;
+    --qr-panel: #111827;
+    --qr-secondary: #0b1020;
+    --qr-field: #050917;
+    --qr-code: #1e293b;
+    --qr-border: #253144;
+    --qr-text: #f4f7fd;
+    --qr-label: #ced9eb;
+    --qr-muted: #a1b2ca;
+    --qr-accent: #89b5ff;
+    --qr-button-text: #050917;
+    --qr-required: #fb656b;
+    color-scheme: dark;
+}
+
+.qr2dzbp *, .qr2dzbp *::before, .qr2dzbp *::after { box-sizing: border-box; }
+.qr2dzbp [hidden] { display: none !important; }
+.qr2dzbp p, .qr2dzbp figure { margin: 0; }
+.qr2dzbp .qr2dzbp-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 270px); gap: 23px; align-items: start; }
+.qr2dzbp .qr2dzbp-card, .qr2dzbp .qr2dzbp-encoded { min-width: 0; border: 1px solid var(--qr-border); border-radius: 15px; }
+.qr2dzbp .qr2dzbp-card { display: grid; gap: 16px; padding: 20px; background: var(--qr-panel); }
+.qr2dzbp .qr2dzbp-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.qr2dzbp .qr2dzbp-field { display: grid; align-content: start; gap: 4px; min-width: 0; }
+.qr2dzbp label { margin: 0; color: var(--qr-text); font: inherit; font-weight: 700; }
+.qr2dzbp .qr2dzbp-required { color: var(--qr-required); }
+.qr2dzbp input, .qr2dzbp select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    margin: 0;
+    padding: 0 11px;
+    border: 1px solid var(--qr-border);
+    border-radius: 8px;
+    background: var(--qr-field);
+    color: var(--qr-text);
+    box-shadow: none;
+    font: inherit;
+}
+.qr2dzbp select:disabled { appearance: none; opacity: 1; }
+.qr2dzbp input:focus-visible, .qr2dzbp select:focus-visible, .qr2dzbp button:focus-visible { outline: 2px solid var(--qr-accent); outline-offset: 2px; }
+.qr2dzbp .qr2dzbp-mono, .qr2dzbp code { font-family: Consolas, ui-monospace, monospace; }
+.qr2dzbp small { display: block; color: var(--qr-label); font-size: 12px; }
+.qr2dzbp .qr2dzbp-figure { text-align: center; }
+.qr2dzbp .qr2dzbp-image {
+    display: block;
+    width: 254px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0 auto 12px;
+    padding: 1px;
+    border: 1px solid #8392a8;
+    border-radius: 14px;
+    background: #fff;
+    image-rendering: pixelated;
+}
+.qr2dzbp figcaption { color: var(--qr-text); font: inherit; }
+.qr2dzbp figcaption strong { display: block; overflow-wrap: anywhere; }
+.qr2dzbp figcaption small { margin-top: 12px; color: var(--qr-muted); }
+.qr2dzbp .qr2dzbp-encoded { margin-top: 24px; padding: 15px 16px; background: var(--qr-secondary); color: var(--qr-label); font-size: 12px; }
+.qr2dzbp code {
+    display: block;
+    margin-top: 4px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: var(--qr-code);
+    color: var(--qr-text);
+    font-size: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.qr2dzbp .qr2dzbp-note { margin-top: 23px; color: var(--qr-muted); font-size: 12px; }
+.qr2dzbp .qr2dzbp-status { margin-bottom: 12px; }
+.qr2dzbp .qr2dzbp-custom { display: grid; gap: 8px; margin: 8px 0 0; }
+.qr2dzbp button {
+    justify-self: start;
+    margin: 0;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--qr-accent);
+    color: var(--qr-button-text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@container (max-width: 720px) {
+    .qr2dzbp .qr2dzbp-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 230px); gap: 16px; }
+    .qr2dzbp .qr2dzbp-card { padding: 16px; }
+    .qr2dzbp .qr2dzbp-fields { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 550px) {
+    .qr2dzbp .qr2dzbp-columns { grid-template-columns: minmax(0, 1fr); }
+}
