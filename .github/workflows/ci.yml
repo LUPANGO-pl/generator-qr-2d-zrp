@@ -22,6 +22,7 @@ jobs:
       - run: git ls-files -z '*.php' | xargs -0 -n 1 php -l
       - run: php tests/payment.php
       - run: node --check assets/payment.js
+      - run: node --check assets/admin.js
       - name: Zbuduj paczkę instalacyjną
         if: matrix.php == '8.4'
         run: |

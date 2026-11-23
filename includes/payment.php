@@ -7,9 +7,13 @@ defined('ABSPATH') || exit;
 const MAX_WHOLE_DIGITS = 28; // ZBP permits 6 amount digits plus the 24 unused reserve-3 positions.
 const MAX_PAYLOAD_LENGTH = 160;
 const MAX_PRESETS = 50;
+const DEFAULT_AMOUNT_BACKGROUND = '#b9d4ff';
 
 function defaults(): array {
-    return ['name' => '', 'nrb' => '', 'amount' => '', 'nip' => '', 'title' => '', 'choices' => '', 'theme' => 'light'];
+    return [
+        'name' => '', 'nrb' => '', 'amount' => '', 'nip' => '', 'title' => '', 'choices' => '', 'theme' => 'light',
+        'amount_background' => DEFAULT_AMOUNT_BACKGROUND,
+    ];
 }
 
 function character_count(string $value): int {
@@ -89,6 +93,15 @@ function validated_settings(array $input): array {
     if (!in_array($fields['theme'], ['light', 'dark'], true)) {
         throw new \InvalidArgumentException('Wybierz jasny lub ciemny wariant wyglądu.');
     }
+    $background = strtolower(trim($fields['amount_background']));
+    // WordPress's color picker also accepts the three-digit shorthand.
+    if (preg_match('/\A#([0-9a-f])([0-9a-f])([0-9a-f])\z/', $background, $rgb)) {
+        $background = '#' . str_repeat($rgb[1], 2) . str_repeat($rgb[2], 2) . str_repeat($rgb[3], 2);
+    }
+    if (!preg_match('/\A#[0-9a-f]{6}\z/', $background)) {
+        throw new \InvalidArgumentException('Wybierz kolor tła wyboru kwoty lub wpisz jego kod HEX, np. #b9d4ff.');
+    }
+    $fields['amount_background'] = $background;
 
     $fields['choices'] = trim($fields['choices']);
     $entries = $fields['choices'] === '' ? [] : explode('|', $fields['choices']);

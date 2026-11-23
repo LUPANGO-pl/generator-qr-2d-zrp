@@ -10,7 +10,6 @@
     --qr-muted: #465b76;
     --qr-accent: #225ab9;
     --qr-button-text: #fff;
-    --qr-required: #a82432;
     color-scheme: light;
     box-sizing: border-box;
     width: 100%;
@@ -36,20 +35,20 @@
     --qr-muted: #a1b2ca;
     --qr-accent: #89b5ff;
     --qr-button-text: #050917;
-    --qr-required: #fb656b;
     color-scheme: dark;
 }
 
 .qr2dzbp *, .qr2dzbp *::before, .qr2dzbp *::after { box-sizing: border-box; }
 .qr2dzbp [hidden] { display: none !important; }
-.qr2dzbp p, .qr2dzbp figure { margin: 0; }
+.qr2dzbp p, .qr2dzbp figure, .qr2dzbp dl, .qr2dzbp dd { margin: 0; }
 .qr2dzbp .qr2dzbp-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 270px); gap: 23px; align-items: start; }
 .qr2dzbp .qr2dzbp-card, .qr2dzbp .qr2dzbp-encoded { min-width: 0; border: 1px solid var(--qr-border); border-radius: 15px; }
-.qr2dzbp .qr2dzbp-card { display: grid; gap: 16px; padding: 20px; background: var(--qr-panel); }
+.qr2dzbp .qr2dzbp-card { display: grid; gap: 18px; padding: 20px; background: var(--qr-panel); }
 .qr2dzbp .qr2dzbp-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .qr2dzbp .qr2dzbp-field { display: grid; align-content: start; gap: 4px; min-width: 0; }
 .qr2dzbp label { margin: 0; color: var(--qr-text); font: inherit; font-weight: 700; }
-.qr2dzbp .qr2dzbp-required { color: var(--qr-required); }
+.qr2dzbp dt { color: var(--qr-label); font-size: 12px; font-weight: 600; }
+.qr2dzbp dd { color: var(--qr-text); font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .qr2dzbp input, .qr2dzbp select {
     display: block;
     width: 100%;
@@ -64,7 +63,14 @@
     box-shadow: none;
     font: inherit;
 }
-.qr2dzbp select:disabled { appearance: none; opacity: 1; }
+.qr2dzbp .qr2dzbp-amount:enabled {
+    background-color: var(--qr-amount-background, #b9d4ff);
+    color: var(--qr-amount-text, #000);
+    font-weight: 700;
+    cursor: pointer;
+}
+.qr2dzbp .qr2dzbp-amount option { background: var(--qr-field); color: var(--qr-text); }
+.qr2dzbp .qr2dzbp-amount:disabled { appearance: none; opacity: 1; }
 .qr2dzbp input:focus-visible, .qr2dzbp select:focus-visible, .qr2dzbp button:focus-visible { outline: 2px solid var(--qr-accent); outline-offset: 2px; }
 .qr2dzbp .qr2dzbp-mono, .qr2dzbp code { font-family: Consolas, ui-monospace, monospace; }
 .qr2dzbp small { display: block; color: var(--qr-label); font-size: 12px; }

@@ -22,20 +22,18 @@ function render_shortcode(): string {
         <div class="qr2dzbp-content" hidden>
             <div class="qr2dzbp-columns">
                 <div class="qr2dzbp-card">
-                    <div class="qr2dzbp-field">
-                        <label for="<?php echo esc_attr($id); ?>-name">Nazwa odbiorcy <span class="qr2dzbp-required" aria-hidden="true">*</span></label>
-                        <input id="<?php echo esc_attr($id); ?>-name" data-field="name" type="text" readonly>
-                        <small data-count="name"></small>
-                    </div>
-                    <div class="qr2dzbp-field">
-                        <label for="<?php echo esc_attr($id); ?>-nrb">Numer rachunku (NRB) <span class="qr2dzbp-required" aria-hidden="true">*</span></label>
-                        <input id="<?php echo esc_attr($id); ?>-nrb" data-field="nrb" class="qr2dzbp-mono" type="text" readonly>
-                        <small>26/26 cyfr</small>
-                    </div>
+                    <dl class="qr2dzbp-field">
+                        <dt>Nazwa odbiorcy</dt>
+                        <dd data-field="name"></dd>
+                    </dl>
+                    <dl class="qr2dzbp-field">
+                        <dt>Numer rachunku (NRB)</dt>
+                        <dd data-field="nrb" class="qr2dzbp-mono"></dd>
+                    </dl>
                     <div class="qr2dzbp-fields">
                         <div class="qr2dzbp-field">
                             <label for="<?php echo esc_attr($id); ?>-amount">Kwota (zł)</label>
-                            <select id="<?php echo esc_attr($id); ?>-amount" data-field="amount"></select>
+                            <select id="<?php echo esc_attr($id); ?>-amount" class="qr2dzbp-amount" data-field="amount"></select>
                             <form class="qr2dzbp-custom" hidden>
                                 <label for="<?php echo esc_attr($id); ?>-custom">Własna kwota (pełne złote)</label>
                                 <input id="<?php echo esc_attr($id); ?>-custom" data-field="custom" type="text"
@@ -43,16 +41,15 @@ function render_shortcode(): string {
                                 <button type="submit">Pokaż kod QR</button>
                             </form>
                         </div>
-                        <div class="qr2dzbp-field">
-                            <label for="<?php echo esc_attr($id); ?>-nip">NIP odbiorcy (opcjonalnie)</label>
-                            <input id="<?php echo esc_attr($id); ?>-nip" data-field="nip" class="qr2dzbp-mono" type="text" readonly>
-                        </div>
+                        <dl class="qr2dzbp-field">
+                            <dt>NIP odbiorcy (opcjonalnie)</dt>
+                            <dd data-field="nip" class="qr2dzbp-mono"></dd>
+                        </dl>
                     </div>
-                    <div class="qr2dzbp-field">
-                        <label for="<?php echo esc_attr($id); ?>-title">Tytuł przelewu</label>
-                        <input id="<?php echo esc_attr($id); ?>-title" data-field="title" type="text" readonly>
-                        <small data-count="title"></small>
-                    </div>
+                    <dl class="qr2dzbp-field">
+                        <dt>Tytuł przelewu</dt>
+                        <dd data-field="title"></dd>
+                    </dl>
                 </div>
                 <figure class="qr2dzbp-figure qr2dzbp-result" hidden>
                     <img class="qr2dzbp-image" alt="Kod QR z danymi przelewu" width="250" height="250">
@@ -126,6 +123,7 @@ function serve_payment(): void {
     wp_send_json_success([
         'revision' => $current_revision,
         'theme' => $settings['theme'],
+        'amountBackground' => $settings['amount_background'],
         'fields' => array_intersect_key($settings, array_flip(['name', 'nrb', 'nip', 'title'])),
         'options' => array_map(static function (string $preset): array {
             return ['value' => $preset, 'label' => amount_label($preset)];

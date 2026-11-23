@@ -5,7 +5,7 @@ Wtyczka WordPress wyświetla dane odbiorcy i generuje kod przelewu w standardzie
 ## Instalacja
 
 1. W WordPressie 6.4 lub nowszym z PHP 8.2 lub nowszym wybierz **Wtyczki → Dodaj wtyczkę → Wyślij wtyczkę na serwer**. Wgraj pełną paczkę `generator-qr-2d-zrp.zip` i włącz wtyczkę.
-2. Przejdź do **Ustawienia → Generator QR do przelewu**. Zapisz nazwę, numer rachunku (NRB), tytuł oraz opcjonalny NIP i kwotę domyślną. Wybierz jasny albo ciemny wygląd.
+2. Przejdź do **Ustawienia → Generator QR do przelewu**. Zapisz nazwę, numer rachunku (NRB), tytuł oraz opcjonalny NIP i kwotę domyślną. Wybierz jasny albo ciemny wygląd i ustaw **Kolor tła wyboru kwoty** z palety lub wpisz kod HEX RGB, np. `#b9d4ff`. Wtyczka automatycznie dobiera kontrastowy kolor tekstu listy.
 3. Wpisz np. `25|50|100|200|inna` w polu dodatkowych kwot. Kwota domyślna jest pierwsza na liście. Identyczne kwoty pojawią się tylko raz. Pusta kwota domyślna umożliwia wpisanie kwoty już w aplikacji bankowej. Pozycja `inna` pozwala wpisać dodatnią liczbę pełnych złotych na stronie.
 4. Wstaw blok **Shortcode** z `[QR2DZBP]`. Otwórz stronę i porównaj dane z odczytem w używanej aplikacji bankowej przed publikacją.
 

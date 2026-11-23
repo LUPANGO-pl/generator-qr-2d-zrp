@@ -1,6 +1,15 @@
 (() => {
     'use strict';
 
+    function amountTextColor(background) {
+        const channels = background.slice(1).match(/../g).map(hex => parseInt(hex, 16) / 255);
+        const [red, green, blue] = channels.map(channel =>
+            channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+        );
+        const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+        return luminance > 0.179 ? '#000' : '#fff';
+    }
+
     function mount(root) {
         const content = root.querySelector('.qr2dzbp-content');
         const status = root.querySelector('.qr2dzbp-status');
@@ -41,12 +50,13 @@
                 const data = reply.data;
                 root.classList.toggle('qr2dzbp-dark', data.theme === 'dark');
                 for (const key of ['name', 'nrb', 'nip', 'title']) {
-                    root.querySelector(`[data-field="${key}"]`).value = data.fields[key];
-                }
-                for (const [key, limit] of [['name', 20], ['title', 32]]) {
-                    root.querySelector(`[data-count="${key}"]`).textContent = `${Array.from(data.fields[key]).length}/${limit} znaków`;
+                    root.querySelector(`[data-field="${key}"]`).textContent = data.fields[key] || '—';
                 }
                 if (!revision) {
+                    if (/^#[0-9a-f]{6}$/.test(data.amountBackground)) {
+                        amount.style.setProperty('--qr-amount-background', data.amountBackground);
+                        amount.style.setProperty('--qr-amount-text', amountTextColor(data.amountBackground));
+                    }
                     amount.replaceChildren(...data.options.map(item => new Option(item.label, item.value)));
                     if (data.allowCustom) amount.add(new Option('Inna kwota', 'custom'));
                     amount.disabled = amount.options.length === 1;

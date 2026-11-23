@@ -29,6 +29,14 @@ function add_settings_page(): void {
     add_options_page('Generator QR do przelewu', 'Generator QR do przelewu', 'manage_options', SLUG, __NAMESPACE__ . '\\render_settings_page');
 }
 
+function enqueue_settings_assets(string $hook): void {
+    if ($hook !== 'settings_page_' . SLUG) {
+        return;
+    }
+    wp_enqueue_style('wp-color-picker');
+    wp_enqueue_script(SLUG . '-admin', plugins_url('assets/admin.js', PLUGIN_FILE), ['wp-color-picker'], VERSION, true);
+}
+
 function render_settings_page(): void {
     if (!current_user_can('manage_options')) {
         return;
@@ -72,6 +80,16 @@ function render_settings_page(): void {
                             <option value="light" <?php selected($values['theme'], 'light'); ?>>Jasny</option>
                             <option value="dark" <?php selected($values['theme'], 'dark'); ?>>Ciemny</option>
                         </select>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="qr2dzbp-amount-background">Kolor tła wyboru kwoty</label></th>
+                    <td>
+                        <input type="text" id="qr2dzbp-amount-background" name="<?php echo esc_attr(OPTION); ?>[amount_background]"
+                            value="<?php echo esc_attr($values['amount_background']); ?>"
+                            data-default-color="<?php echo esc_attr(DEFAULT_AMOUNT_BACKGROUND); ?>"
+                            aria-describedby="qr2dzbp-amount-background-hint">
+                        <p class="description" id="qr2dzbp-amount-background-hint">Wybierz kolor z palety lub wpisz kod RGB w formacie HEX, np. <code>#b9d4ff</code>.</p>
                     </td>
                 </tr>
             </table>
