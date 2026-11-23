@@ -87,9 +87,8 @@ function render_settings_page(): void {
                     <td>
                         <input type="text" id="qr2dzbp-amount-background" name="<?php echo esc_attr(OPTION); ?>[amount_background]"
                             value="<?php echo esc_attr($values['amount_background']); ?>"
-                            data-default-color="<?php echo esc_attr(DEFAULT_AMOUNT_BACKGROUND); ?>"
                             aria-describedby="qr2dzbp-amount-background-hint">
-                        <p class="description" id="qr2dzbp-amount-background-hint">Wybierz kolor z palety lub wpisz kod RGB w formacie HEX, np. <code>#b9d4ff</code>.</p>
+                        <p class="description" id="qr2dzbp-amount-background-hint">Wybierz kolor z palety lub wpisz kod HEX, np. <code>#b9d4ff</code>. Puste pole używa domyślnego tła dla jasnego lub ciemnego wariantu.</p>
                     </td>
                 </tr>
             </table>

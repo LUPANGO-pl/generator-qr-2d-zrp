@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Generator QR do przelewu
  * Description: Kod QR do przelewu w standardzie 2D Związku Banków Polskich. Shortcode [QR2DZBP].
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.4
  * Requires PHP: 8.2
  * License: GPL-3.0-or-later
@@ -13,7 +13,7 @@ namespace QR2DZBP;
 
 defined('ABSPATH') || exit;
 
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const PLUGIN_FILE = __FILE__;
 const OPTION = 'qr2dzbp_settings';
 const SLUG = 'generator-qr-2d-zrp';

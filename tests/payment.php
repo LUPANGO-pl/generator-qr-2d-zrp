@@ -33,7 +33,7 @@ $input = [
     'title' => 'FV 1234/34/2012', 'amount' => '12,00', 'choices' => '12|25|50|100|200|inna', 'theme' => 'dark',
 ];
 $settings = validated_settings($input);
-same('#b9d4ff', $settings['amount_background']);
+same('', $settings['amount_background']);
 same('#14635b', validated_settings($input + ['amount_background' => '#14635B'])['amount_background']);
 same('#11aa22', validated_settings($input + ['amount_background' => '#1A2'])['amount_background']);
 rejects(fn() => validated_settings($input + ['amount_background' => 'red; color: transparent']));
